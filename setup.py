@@ -155,7 +155,7 @@ class Pianoteq:
                 if e.returncode == 1:
                     return False
 
-        if which_cmd('7za') and which_cmd('cpufreq-set'):
+        if which_cmd('7za') and which_cmd('cpupower-set'):
             return
         notify('Installing dependencies ...')
         run('apt', 'update')
@@ -196,7 +196,7 @@ base_args="--multicore max --do-not-block-screensaver --midimapping TouchOSC"
 
 base_cmd=("${{exec_path}}" $base_args)
 
-sudo cpufreq-set -r -g performance
+sudo cpupower-set -r -g performance
 
 if [ "$#" -eq 0 ] ; then
     # open directly
